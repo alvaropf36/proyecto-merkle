@@ -1,0 +1,36 @@
+# Base de datos del Proyecto Merkle: Oracle XE 21c.
+#
+# Primera vez: copiar .env.example como .env y poner las contraseñas.
+# Arrancar:    docker compose up -d
+# Parar:       docker compose stop
+#
+# El primer arranque tarda unos minutos. Los datos se guardan en el volumen
+# merkle-bd-datos, así que no se pierden al parar o recrear el contenedor.
+
+name: merkle-bd
+
+services:
+  merkle-bd:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: merkle-bd
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:?falta en el archivo .env}
+      # Oracle no admite guiones en el nombre de una base de datos.
+      ORACLE_DATABASE: MERKLE_BD
+      APP_USER: ${MERKLE_BD_USER:?falta en el archivo .env}
+      APP_USER_PASSWORD: ${MERKLE_BD_PASSWORD:?falta en el archivo .env}
+    ports:
+      # 1522 en el PC para no chocar con el Oracle de clase, que usa el 1521.
+      - "127.0.0.1:1522:1521"
+    volumes:
+      - merkle-bd-datos:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5m
+
+volumes:
+  merkle-bd-datos:
+    name: merkle-bd-datos
