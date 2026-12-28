@@ -1,6 +1,8 @@
 package com.practica.merkle.service;
 
 import com.practica.merkle.exception.CsvInvalidoException;
+import com.practica.merkle.exception.LoteNoEncontradoException;
+import com.practica.merkle.model.entity.Contestacion;
 import com.practica.merkle.model.entity.Lote;
 import com.practica.merkle.model.entity.Pregunta;
 import com.practica.merkle.repository.ContestacionRepository;
@@ -15,6 +17,9 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Service
 public class LoteService {
@@ -86,4 +91,51 @@ public class LoteService {
 
         return loteGuardado;
     }
+
+    // Este metodo devuelve los lotes guardados
+    public List<Lote> verLotes() {
+        return loteRepository.findAll();
+    }
+
+    // Busca un lote por su id y si no existe tira la excepcion
+    public Lote verLote(Long id) {
+        return loteRepository.findById(id).orElseThrow(() -> new LoteNoEncontradoException(id));
+    }
+
+    //devuelve las preguntas del lote en orden
+    public List<Pregunta> verPreguntas(Long loteId) {
+        verLote(loteId);
+        return preguntaRepository.findByLoteIdOrderByIdAsc(loteId);
+    }
+
+    // devuelve las respuestas del lote
+    public List<Contestacion> verContestaciones(Long loteId) {
+        verLote(loteId);
+        return contestacionRepository.findByPreguntaLoteId(loteId);
+    }
+
+    //cuenta el estado de las preguntas del lote
+    public Map<String, Long> calcularAvance(Long loteId) {
+        verLote(loteId);
+
+        long pendientes = preguntaRepository.countByLoteIdAndEstado(loteId, Pregunta.Estado.PENDIENTE);
+        long procesando = preguntaRepository.countByLoteIdAndEstado(loteId, Pregunta.Estado.PROCESANDO);
+        long completadas = preguntaRepository.countByLoteIdAndEstado(loteId, Pregunta.Estado.COMPLETADO);
+        long conError = preguntaRepository.countByLoteIdAndEstado(loteId, Pregunta.Estado.ERROR);
+
+        Map<String, Long> avance = new HashMap<>();
+        avance.put("total", pendientes + procesando + completadas + conError);
+        avance.put("pendientes", pendientes);
+        avance.put("procesando", procesando);
+        avance.put("completadas", completadas);
+        avance.put("conError", conError);
+        return avance;
+    }
+
+    // guarda los cambios del lote
+    public Lote actualizarLote(Lote lote) {
+        return loteRepository.save(lote);
+    }
+
+
 }
