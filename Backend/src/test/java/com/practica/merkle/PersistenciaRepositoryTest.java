@@ -5,9 +5,9 @@ import com.practica.merkle.model.entity.Lote;
 import com.practica.merkle.model.entity.Pregunta;
 import com.practica.merkle.model.entity.Contestacion;
 
-import com.practica.merkle.respository.LoteRepository;
-import com.practica.merkle.respository.PreguntaRepository;
-import com.practica.merkle.respository.ContestacionRepository;
+import com.practica.merkle.repository.LoteRepository;
+import com.practica.merkle.repository.PreguntaRepository;
+import com.practica.merkle.repository.ContestacionRepository;
 
 import jakarta.persistence.EntityManager;
 

@@ -1,4 +1,4 @@
-package com.practica.merkle.respository;
+package com.practica.merkle.repository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import com.practica.merkle.model.entity.Lote;
 
