@@ -2,6 +2,7 @@ package com.practica.merkle.model.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "CONTESTACION")
@@ -16,6 +17,7 @@ public class Contestacion {
 
     private LocalDateTime fechaLlegada;
 
+    @JsonIgnore // no muestra la pregunta entera en el json, solo su id "preguntaId"
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "PREGUNTA_ID", nullable = false, unique = true)
     private Pregunta pregunta;

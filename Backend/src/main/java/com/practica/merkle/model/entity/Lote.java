@@ -2,6 +2,7 @@
 package com.practica.merkle.model.entity;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -29,6 +30,7 @@ public class Lote {
     @Enumerated(EnumType.STRING)
     private Estado estado;
 
+    @JsonIgnore // evita que el json entre en bucle entre el lote y sus preguntas
     @OneToMany(mappedBy = "lote", cascade = CascadeType.ALL)
     private List<Pregunta> preguntas = new ArrayList<>();
 

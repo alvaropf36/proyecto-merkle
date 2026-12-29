@@ -1,6 +1,7 @@
 
 package com.practica.merkle.model.entity;
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "PREGUNTA")
@@ -26,6 +27,7 @@ public class Pregunta {
     @Column(columnDefinition = "CLOB")
     private String detalleError;
 
+    @JsonIgnore // para evitar que el json entre en bucle entre el lote y sus preguntas
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "LOTE_ID", nullable = false)
     private Lote lote;

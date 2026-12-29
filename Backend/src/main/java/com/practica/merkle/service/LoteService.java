@@ -115,7 +115,7 @@ public class LoteService {
     }
 
     //cuenta el estado de las preguntas del lote
-    public Map<String, Long> calcularAvance(Long loteId) {
+    public Map<String, Long> calcularEstado(Long loteId) {
         verLote(loteId);
 
         long pendientes = preguntaRepository.countByLoteIdAndEstado(loteId, Pregunta.Estado.PENDIENTE);
@@ -123,13 +123,13 @@ public class LoteService {
         long completadas = preguntaRepository.countByLoteIdAndEstado(loteId, Pregunta.Estado.COMPLETADO);
         long conError = preguntaRepository.countByLoteIdAndEstado(loteId, Pregunta.Estado.ERROR);
 
-        Map<String, Long> avance = new HashMap<>();
-        avance.put("total", pendientes + procesando + completadas + conError);
-        avance.put("pendientes", pendientes);
-        avance.put("procesando", procesando);
-        avance.put("completadas", completadas);
-        avance.put("conError", conError);
-        return avance;
+        Map<String, Long> estado = new HashMap<>();
+        estado.put("total", pendientes + procesando + completadas + conError);
+        estado.put("pendientes", pendientes);
+        estado.put("procesando", procesando);
+        estado.put("completadas", completadas);
+        estado.put("conError", conError);
+        return estado;
     }
 
     // guarda los cambios del lote
