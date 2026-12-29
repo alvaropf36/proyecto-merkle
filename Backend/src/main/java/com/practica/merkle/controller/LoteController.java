@@ -55,7 +55,7 @@ public class LoteController {
     }
 
     // nos devuelve cuantas preguntas hay en cada estado
-    @GetMapping("/{id}/estado")
+    @GetMapping("/{id}/avance")
     public ResponseEntity<Map<String, Long>> consultarEstado(@PathVariable Long id) {
         return ResponseEntity.ok(loteService.calcularEstado(id));
     }
